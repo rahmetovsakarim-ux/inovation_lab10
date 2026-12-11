@@ -1,0 +1,342 @@
+{
+  "name": "Жаңа қазақ әліпбиі (латын графикасы), 2021 нұсқасы",
+  "published": "2021-01-28",
+  "source": "Пайдаланушы берген жаңалық сайтының скриншоты (кесте мәтіні қолмен көшірілді); ресми мәтінмен салыстырып тексеру ұсынылады",
+  "letters_count": 31,
+  "foreign_letters": {
+    "letters": [
+      "C",
+      "X",
+      "W"
+    ],
+    "note": "Цитаталық принциппен жазылатын шеттілдік сөздерде ғана қолданылады"
+  },
+  "letters": [
+    {
+      "no": 1,
+      "upper": "A",
+      "lower": "a",
+      "upper_codepoint": "U+0041",
+      "lower_codepoint": "U+0061",
+      "cyrillic": "А а",
+      "name_kk": "а",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 2,
+      "upper": "Ä",
+      "lower": "ä",
+      "upper_codepoint": "U+00C4",
+      "lower_codepoint": "U+00E4",
+      "cyrillic": "Ә ә",
+      "name_kk": "ә",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 3,
+      "upper": "B",
+      "lower": "b",
+      "upper_codepoint": "U+0042",
+      "lower_codepoint": "U+0062",
+      "cyrillic": "Б б",
+      "name_kk": "бы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 4,
+      "upper": "D",
+      "lower": "d",
+      "upper_codepoint": "U+0044",
+      "lower_codepoint": "U+0064",
+      "cyrillic": "Д д",
+      "name_kk": "ды",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 5,
+      "upper": "E",
+      "lower": "e",
+      "upper_codepoint": "U+0045",
+      "lower_codepoint": "U+0065",
+      "cyrillic": "Е е",
+      "name_kk": "е",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 6,
+      "upper": "F",
+      "lower": "f",
+      "upper_codepoint": "U+0046",
+      "lower_codepoint": "U+0066",
+      "cyrillic": "Ф ф",
+      "name_kk": "фы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 7,
+      "upper": "G",
+      "lower": "g",
+      "upper_codepoint": "U+0047",
+      "lower_codepoint": "U+0067",
+      "cyrillic": "Г г",
+      "name_kk": "гі",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 8,
+      "upper": "Ğ",
+      "lower": "ğ",
+      "upper_codepoint": "U+011E",
+      "lower_codepoint": "U+011F",
+      "cyrillic": "Ғ ғ",
+      "name_kk": "ғы",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 9,
+      "upper": "H",
+      "lower": "h",
+      "upper_codepoint": "U+0048",
+      "lower_codepoint": "U+0068",
+      "cyrillic": "Х х, Һ һ",
+      "name_kk": "һы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 10,
+      "upper": "İ",
+      "lower": "i",
+      "upper_codepoint": "U+0130",
+      "lower_codepoint": "U+0069",
+      "cyrillic": "Й й, И и",
+      "name_kk": "ий",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 11,
+      "upper": "I",
+      "lower": "ı",
+      "upper_codepoint": "U+0049",
+      "lower_codepoint": "U+0131",
+      "cyrillic": "І і",
+      "name_kk": "і",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 12,
+      "upper": "J",
+      "lower": "j",
+      "upper_codepoint": "U+004A",
+      "lower_codepoint": "U+006A",
+      "cyrillic": "Ж ж",
+      "name_kk": "жы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 13,
+      "upper": "K",
+      "lower": "k",
+      "upper_codepoint": "U+004B",
+      "lower_codepoint": "U+006B",
+      "cyrillic": "К к",
+      "name_kk": "кі",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 14,
+      "upper": "L",
+      "lower": "l",
+      "upper_codepoint": "U+004C",
+      "lower_codepoint": "U+006C",
+      "cyrillic": "Л л",
+      "name_kk": "ыл",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 15,
+      "upper": "M",
+      "lower": "m",
+      "upper_codepoint": "U+004D",
+      "lower_codepoint": "U+006D",
+      "cyrillic": "М м",
+      "name_kk": "мы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 16,
+      "upper": "N",
+      "lower": "n",
+      "upper_codepoint": "U+004E",
+      "lower_codepoint": "U+006E",
+      "cyrillic": "Н н",
+      "name_kk": "ны",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 17,
+      "upper": "Ŋ",
+      "lower": "ŋ",
+      "upper_codepoint": "U+014A",
+      "lower_codepoint": "U+014B",
+      "cyrillic": "Ң ң",
+      "name_kk": "ың",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 18,
+      "upper": "O",
+      "lower": "o",
+      "upper_codepoint": "U+004F",
+      "lower_codepoint": "U+006F",
+      "cyrillic": "О о",
+      "name_kk": "о",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 19,
+      "upper": "Ö",
+      "lower": "ö",
+      "upper_codepoint": "U+00D6",
+      "lower_codepoint": "U+00F6",
+      "cyrillic": "Ө ө",
+      "name_kk": "ө",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 20,
+      "upper": "P",
+      "lower": "p",
+      "upper_codepoint": "U+0050",
+      "lower_codepoint": "U+0070",
+      "cyrillic": "П п",
+      "name_kk": "пы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 21,
+      "upper": "Q",
+      "lower": "q",
+      "upper_codepoint": "U+0051",
+      "lower_codepoint": "U+0071",
+      "cyrillic": "Қ қ",
+      "name_kk": "қы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 22,
+      "upper": "R",
+      "lower": "r",
+      "upper_codepoint": "U+0052",
+      "lower_codepoint": "U+0072",
+      "cyrillic": "Р р",
+      "name_kk": "ыр",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 23,
+      "upper": "S",
+      "lower": "s",
+      "upper_codepoint": "U+0053",
+      "lower_codepoint": "U+0073",
+      "cyrillic": "С с",
+      "name_kk": "сы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 24,
+      "upper": "Ş",
+      "lower": "ş",
+      "upper_codepoint": "U+015E",
+      "lower_codepoint": "U+015F",
+      "cyrillic": "Ш ш",
+      "name_kk": "шы",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 25,
+      "upper": "T",
+      "lower": "t",
+      "upper_codepoint": "U+0054",
+      "lower_codepoint": "U+0074",
+      "cyrillic": "Т т",
+      "name_kk": "ты",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 26,
+      "upper": "U",
+      "lower": "u",
+      "upper_codepoint": "U+0055",
+      "lower_codepoint": "U+0075",
+      "cyrillic": "У у",
+      "name_kk": "ұу",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 27,
+      "upper": "Ū",
+      "lower": "ū",
+      "upper_codepoint": "U+016A",
+      "lower_codepoint": "U+016B",
+      "cyrillic": "Ұ ұ",
+      "name_kk": "ұ",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 28,
+      "upper": "Ü",
+      "lower": "ü",
+      "upper_codepoint": "U+00DC",
+      "lower_codepoint": "U+00FC",
+      "cyrillic": "Ү ү",
+      "name_kk": "ү",
+      "in_kaggle_dataset": false
+    },
+    {
+      "no": 29,
+      "upper": "V",
+      "lower": "v",
+      "upper_codepoint": "U+0056",
+      "lower_codepoint": "U+0076",
+      "cyrillic": "В в",
+      "name_kk": "вы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 30,
+      "upper": "Y",
+      "lower": "y",
+      "upper_codepoint": "U+0059",
+      "lower_codepoint": "U+0079",
+      "cyrillic": "Ы ы",
+      "name_kk": "ы",
+      "in_kaggle_dataset": true
+    },
+    {
+      "no": 31,
+      "upper": "Z",
+      "lower": "z",
+      "upper_codepoint": "U+005A",
+      "lower_codepoint": "U+007A",
+      "cyrillic": "З з",
+      "name_kk": "зы",
+      "in_kaggle_dataset": true
+    }
+  ],
+  "special_letters_not_in_kaggle": [
+    "Ä",
+    "Ğ",
+    "İ",
+    "Ŋ",
+    "Ö",
+    "Ş",
+    "Ū",
+    "Ü"
+  ],
+  "model_charset_uppercase": "AÄBDEFGĞHİIJKLMNŊOÖPQRSŞTUŪÜVYZCXW -'",
+  "notes": [
+    "7-зертханадағыдай мәтін бас әріпке келтіріледі (upper).",
+    "İ (U+0130) және I (U+0049) — бөлек әріптер: İ = Й/И, I = І.",
+    "Kaggle landlord/handwriting-recognition датасетінде тек A–Z, '-', ''' және бос орын бар."
+  ]
+}

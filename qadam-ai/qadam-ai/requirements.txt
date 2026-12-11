@@ -1,0 +1,9 @@
+# QADAM AI — Python 3.11
+tensorflow>=2.15
+opencv-python
+numpy
+pandas
+scikit-learn
+pillow
+matplotlib
+kaggle

@@ -1,0 +1,894 @@
+{
+  "schema_version": "1.0",
+  "project": "QADAM AI",
+  "generated": "2026-11-06",
+  "category_legend": {
+    "A": "Directly usable — оқытуға дайын, белгіленген, лицензиясы рұқсат етеді",
+    "B": "Partially usable — суреттер/мәтін бар, бірақ белгілеу немесе лицензияны файл бойынша тексеру қажет",
+    "C": "Reference only — әліпби, қаріп, транслитерация, ғылыми әдістеме",
+    "EXCLUDED": "Тексерілді, бірақ қолдануға жарамсыз",
+    "UNVERIFIED": "Табылды, бірақ мазмұны қолмен тексерілмеген"
+  },
+  "environment_check": {
+    "sandbox_network": "blocked (proxy 403) — бұл сессияда ешбір дерек жүктелмеді",
+    "local_python": "3.13; cv2 5.0.0, Pillow 12.3.0, scikit-learn 1.9.1 бар; TensorFlow жоқ",
+    "local_old_turkic_font": "жоқ",
+    "unicodedata_version": "15.1.0"
+  },
+  "local_dataset_status": {
+    "handwriting": {
+      "downloaded": false,
+      "images": 0,
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "orkhon": {
+      "downloaded": false,
+      "real_images": 0,
+      "synthetic_images": 0,
+      "train": 0,
+      "validation": 0,
+      "test": 0,
+      "annotations": 0
+    }
+  },
+  "sources": [
+    {
+      "id": "hw_kaggle_landlord",
+      "mode": "handwriting",
+      "category": "A",
+      "name": "Handwriting Recognition — Transcriptions of 400,000 handwritten names",
+      "url": "https://www.kaggle.com/datasets/landlord/handwriting-recognition",
+      "publisher": "Kaggle user 'landlord' (2020)",
+      "downloadable": true,
+      "auto_download_allowed": true,
+      "download_method": "Kaggle API (`kaggle datasets download -d landlord/handwriting-recognition`); пайдаланушының kaggle.json токені қажет",
+      "format": "ZIP (~1.35 GB): written_name_train_v2.csv, written_name_validation_v2.csv, written_name_test_v2.csv + JPG суреттер",
+      "images_count": 413823,
+      "images_count_note": "331,059 train / 41,382 validation / 41,382 test (HF айнасындағы сипаттама бойынша; жүктегеннен кейін нақты санап тексеру керек)",
+      "characters_count": null,
+      "labels": "CSV: FILENAME, IDENTITY (латын бас әріптері, 'UNREADABLE' жолдары бар)",
+      "transliteration": false,
+      "license": "CC0: Public Domain",
+      "license_verified": "Kaggle бетінің метадеректері (іздеу индексі арқылы); Kaggle-ге тікелей кіру мүмкін болмады",
+      "scientific_reliability": "Орташа-жоғары: көп қолданылатын бенчмарк; 7-зертханалық жұмыс дәл осы CSV файлдарын пайдаланған",
+      "notes": "MODE 01 үшін негізгі датасет. HF-тағы айналар (gymprathap, verbrannter) лицензиясы көрсетілмеген — тек түпнұсқа Kaggle нұсқасын қолдану.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_unicode_chart",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Unicode Old Turkic block U+10C00–U+10C4F (code chart + UCD)",
+      "url": "https://www.unicode.org/charts/PDF/U10C00.pdf",
+      "publisher": "Unicode Consortium",
+      "downloadable": true,
+      "auto_download_allowed": true,
+      "download_method": "UCD UnicodeData.txt немесе Python `unicodedata` (жергілікті, интернетсіз)",
+      "format": "PDF chart; UCD мәтіндік файлдары",
+      "images_count": 0,
+      "characters_count": 73,
+      "labels": "Ресми таңба атаулары (ORKHON/YENISEI нұсқалары)",
+      "transliteration": false,
+      "license": "Unicode License v3 (UCD деректері)",
+      "license_verified": "Жалпы Unicode шарттары; 73 таңба жергілікті unicodedata 15.1.0 арқылы тексерілді",
+      "scientific_reliability": "Жоғары (стандарт)",
+      "notes": "Класс тізімінің (label set) негізі. Unicode 5.2 (2009) нұсқасында қосылған; 80 code point, оның 73-і тағайындалған.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_noto_font",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Noto Sans Old Turkic font",
+      "url": "https://github.com/notofonts/old-turkic",
+      "publisher": "The Noto Project Authors (Google)",
+      "downloadable": true,
+      "auto_download_allowed": true,
+      "download_method": "GitHub release / Google Fonts / Linux пакеттері (fonts-noto)",
+      "format": "TTF/OTF",
+      "images_count": 0,
+      "characters_count": 77,
+      "labels": "—",
+      "transliteration": false,
+      "license": "SIL Open Font License 1.1",
+      "license_verified": "Fontsource және Alpine пакет беттері",
+      "scientific_reliability": "Типографиялық үлгі; тас бетіндегі нақты пішіндер емес",
+      "notes": "Синтетикалық датасет генераторының негізгі қаріпі. 78 глиф, Old Turkic блогының 77 таңбасын қолдайды (fontsource деректері). Жергілікті жүйеде орнатылмаған.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_turkicnlp",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "TurkicNLP — Old Turkic Runic → Latin transliterator",
+      "url": "https://github.com/turkic-nlp/turkicnlp",
+      "publisher": "Sherzod Hakimov (2026)",
+      "downloadable": true,
+      "auto_download_allowed": true,
+      "download_method": "pip install turkicnlp",
+      "format": "Python package",
+      "images_count": 0,
+      "characters_count": null,
+      "labels": "Rune → Latin кесте (Orkhon + Yenisei)",
+      "transliteration": true,
+      "license": "Apache-2.0",
+      "license_verified": "PyPI және GitHub org беті",
+      "scientific_reliability": "Орташа: жаңа (pre-alpha), түркологиялық стандарт конвенцияларына сүйенеді",
+      "notes": "Транслитерация кестесін өзіміз ойдан шығармай, осы кестені қолдану (немесе онымен салыстыру). Аударма/мағына бермейді.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_uppsala_runiform",
+      "mode": "orkhon",
+      "category": "B",
+      "name": "A Database of Turkic Runiform Inscriptions (Uppsala University)",
+      "url": "https://www.runiform.lingfil.uu.se/wiki/Main_Page",
+      "publisher": "L. Károly, J. Rentzsch (eds), Uppsala University",
+      "downloadable": "partial",
+      "auto_download_allowed": false,
+      "download_method": "Қолмен; MediaWiki беттері. Жаппай scraping жасамау — алдымен редакторлардан рұқсат сұрау (Laszlo.Karoly@lingfil.uu.se)",
+      "format": "Wiki беттері (сипаттама, глифтер, транслитерация, библиография), кейбір фото",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Жазба деңгейіндегі транскрипция/транслитерация; таңба деңгейіндегі bounding box жоқ",
+      "transliteration": true,
+      "license": "CC BY-NC-SA 4.0 (мазмұн); фотолардың бір бөлігі басқа ұйымдардың авторлық құқығында",
+      "license_verified": "Сайттың басты беті (іздеу индексі арқылы)",
+      "scientific_reliability": "Жоғары (ғылыми редакцияланған), бірақ тестілік фазада — 23 жазба",
+      "notes": "Коммерциялық емес жоба үшін мәтін/транслитерацияны сілтемемен қолдануға болады. Фотоларды әр файл бойынша жеке тексеру керек.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_wikimedia_commons",
+      "mode": "orkhon",
+      "category": "B",
+      "name": "Wikimedia Commons — Орхон/Енисей жазбаларының фотолары",
+      "url": "https://commons.wikimedia.org/wiki/File:Kultigin_Monument_of_Orkhon_Inscriptions.jpeg",
+      "publisher": "Әр түрлі фотографтар",
+      "downloadable": true,
+      "auto_download_allowed": "per-file",
+      "download_method": "MediaWiki API (Commons) — әр файлдың лицензиясын extmetadata арқылы оқып, тек CC0/CC BY/CC BY-SA/PD файлдарын сақтау",
+      "format": "JPEG",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Жоқ — таңба деңгейінде қолмен белгілеу қажет",
+      "transliteration": false,
+      "license": "Әр файлда бөлек (мысалы: Kyzyl orkhon inscription.jpg — CC BY-SA 3.0)",
+      "license_verified": "Жеке файл беттері",
+      "scientific_reliability": "Фото шынайы, бірақ мәтін оқылуы тексерілмеген",
+      "notes": "Нақты (real) TEST жиынтығының ең қолжетімді көзі. Атрибуцияны metadata-да сақтау міндетті. Hero фоны үшін де лицензиясы тексерілген фото таңдауға болады.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_thomsen_1896_ia",
+      "mode": "orkhon",
+      "category": "B",
+      "name": "V. Thomsen, Inscriptions de l'Orkhon déchiffrées (1896) — Internet Archive скан",
+      "url": "https://archive.org/details/inscriptionsdel00thomgoog",
+      "publisher": "Internet Archive (Google digitization)",
+      "downloadable": true,
+      "auto_download_allowed": "after-check",
+      "download_method": "archive.org (PDF/JP2); IA бетіндегі пайдалану шартын тексеру",
+      "format": "PDF/JP2 скан",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Таңба кестелері (баспа), белгіленбеген",
+      "transliteration": true,
+      "license": "Түпнұсқа мәтін — қоғамдық игілік (1896); скан шарттарын IA бетінен тексеру",
+      "license_verified": "Жоқ (тек Wikipedia талқылау бетіндегі сілтеме арқылы табылды)",
+      "scientific_reliability": "Тарихи-ғылыми классика (ашылу жұмысы)",
+      "notes": "Глиф прототиптерін (вариант пішіндерін) алу үшін анықтамалық көз.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_toyobunko_dsr",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Inscriptions de l'Orkhon, vol.1 (Finnish expedition 1890) — NII Digital Silk Road / Toyo Bunko",
+      "url": "https://dsr.nii.ac.jp/toyobunko/La-4/V-1/",
+      "publisher": "National Institute of Informatics & Toyo Bunko",
+      "downloadable": "view-only",
+      "auto_download_allowed": false,
+      "download_method": "Автоматты жүктеуге болмайды",
+      "format": "Бет суреттері + OCR",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Жоқ (OCR руналарды бұрмалаған)",
+      "transliteration": false,
+      "license": "All Rights Reserved (цифрландыру)",
+      "license_verified": "Сайт бетіндегі ескерту",
+      "scientific_reliability": "Жоғары (түпнұсқа атлас)",
+      "notes": "Тек көзбен салыстыру үшін анықтамалық.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_jots_kultegin_2024",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Augmenting parametric data synthesis with 3D simulation for OCR on Old Turkic runiform inscriptions: Kül Tegin (JOTS 8/2, 2024)",
+      "url": "https://dergipark.org.tr/en/download/article-file/4008252",
+      "publisher": "Journal of Old Turkic Studies",
+      "downloadable": false,
+      "auto_download_allowed": false,
+      "download_method": "Деректер/код жарияланбаған — авторларға хат жазу",
+      "format": "Мақала",
+      "images_count": 1000000,
+      "images_count_note": "~1 млн синтетикалық графема (95/5) + 100 нақты фото-графема (тест); жарияланбаған",
+      "characters_count": 39,
+      "labels": "39 класс + null класс",
+      "transliteration": false,
+      "license": "Мақала: тексерілмеді; деректер: жарияланбаған",
+      "license_verified": "Мақала мәтіні",
+      "scientific_reliability": "Жоғары: синтетикадан нақты фотоға 82% нәтиже",
+      "notes": "Біздің архитектураға ең жақын әдістеме: синтетикалық оқыту → нақты фото тест.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_eai_cnn_2025",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "A Deep Learning Based OCR Model for Old Turkic (EAI AIRO, 2025)",
+      "url": "https://doi.org/10.4108/airo.8460",
+      "publisher": "Taheri et al.",
+      "downloadable": false,
+      "auto_download_allowed": false,
+      "download_method": "Деректер/код сілтемесі жоқ",
+      "format": "Мақала",
+      "images_count": 760,
+      "images_count_note": "38 бастапқы таңбадан 760 augmented сурет",
+      "characters_count": 38,
+      "labels": "38 класс",
+      "transliteration": false,
+      "license": "Мақала: CC BY-NC-SA 4.0",
+      "license_verified": "Журнал беті",
+      "scientific_reliability": "Төмен-орташа: 96.34% accuracy тек augmented таңбаларда, нақты тас жазбада тексерілмеген",
+      "notes": "Синтетика/augmentation-да жоғары accuracy нақты тануды білдірмейтінінің мысалы.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_mukashev_tukeyev_2024",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Study Neural Model for Recognition of Ancient Turkic Orkhon Runes (Springer, 2024)",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-031-70259-4_17",
+      "publisher": "M. Mukashev, U. Tukeyev",
+      "downloadable": false,
+      "auto_download_allowed": false,
+      "download_method": "Датасет қолжетімділігі белгісіз — авторлармен байланысу",
+      "format": "Конференция мақаласы",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Белгісіз",
+      "transliteration": null,
+      "license": "Springer (жабық)",
+      "license_verified": "Аннотация беті",
+      "scientific_reliability": "Ғылыми рецензияланған",
+      "notes": "Қазақстандық зерттеу; деректерімен бөлісу туралы авторлардан сұрауға тұрарлық.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_turkic_academy_catalog",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "Catalog of Old Turkic (Runic) Inscriptions — Turkic Academy (2023–2025)",
+      "url": "https://www.turkicacademy.org/en/proekt/catalog-old-turkic-runic-inscriptions",
+      "publisher": "International Turkic Academy",
+      "downloadable": false,
+      "auto_download_allowed": false,
+      "download_method": "Монография-каталог; онлайн датасет табылмады",
+      "format": "Монография (жоспар)",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "—",
+      "transliteration": null,
+      "license": "Көрсетілмеген",
+      "license_verified": "Академия жаңалық беті",
+      "scientific_reliability": "Жоғары (сарапшылар командасы)",
+      "notes": "~700 жазбаның тізімдемесі. Метадеректер (жазба атауы, орны) үшін анықтамалық.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_bitig_kz",
+      "mode": "orkhon",
+      "category": "C",
+      "name": "TÜRIK BITIG (bitig.kz / bitig.org)",
+      "url": "http://www.bitig.org/",
+      "publisher": "Шығыстану институты (ҚР), ҚР Мәдениет министрлігі Тіл комитеті",
+      "downloadable": "view-only",
+      "auto_download_allowed": false,
+      "download_method": "Автоматты жүктеуге болмайды; рұқсат сұрау",
+      "format": "Веб-база: жазбалар, таңбалар, сөздік, карталар",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Жазба мәтіндері мен аудармалар",
+      "transliteration": true,
+      "license": "Ашық лицензия табылмады",
+      "license_verified": "Жоқ",
+      "scientific_reliability": "Жоғары (Н. Базылхан т.б.)",
+      "notes": "Сөздік мағына бөлімі үшін ең маңызды ықтимал көз, бірақ лицензиясыз көшіруге болмайды.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_edgetype_onnx",
+      "mode": "orkhon",
+      "category": "EXCLUDED",
+      "name": "EdgeTypE/Gokturk_OCR_Test (ONNX ResNet, 75 класс)",
+      "url": "https://huggingface.co/EdgeTypE/Gokturk_OCR_Test",
+      "publisher": "EdgeTypE",
+      "downloadable": true,
+      "auto_download_allowed": false,
+      "download_method": "—",
+      "format": "ONNX модель",
+      "images_count": null,
+      "characters_count": 75,
+      "labels": "—",
+      "transliteration": false,
+      "license": "Көрсетілмеген",
+      "license_verified": "HF беті",
+      "scientific_reliability": "Белгісіз: 'Work in progress', accuracy жоқ, датасет жарияланбаған",
+      "notes": "Біздің модель ретінде көрсетуге болмайды; лицензиясы жоқ.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_hf_gaydmi_misleading",
+      "mode": "orkhon",
+      "category": "EXCLUDED",
+      "name": "gaydmi/old-turkic-corpus",
+      "url": "https://huggingface.co/datasets/gaydmi/old-turkic-corpus",
+      "publisher": "gaydmi",
+      "downloadable": true,
+      "auto_download_allowed": false,
+      "download_method": "—",
+      "format": "Parquet (5.17k жол)",
+      "images_count": 0,
+      "characters_count": null,
+      "labels": "—",
+      "transliteration": false,
+      "license": "Көрсетілмеген",
+      "license_verified": "HF viewer",
+      "scientific_reliability": "Сәйкес емес",
+      "notes": "Атауы адастырады: араб графикасындағы Осман түрікшесі, руникалық мәтін емес.",
+      "verified_on": "2026-11-06"
+    },
+    {
+      "id": "ot_roboflow_alfabbate_runics",
+      "mode": "orkhon",
+      "category": "UNVERIFIED",
+      "name": "Roboflow Universe — alfabbate_runics",
+      "url": "https://universe.roboflow.com/runic-alphabet/alfabbate_runics",
+      "publisher": "runic alphabet",
+      "downloadable": true,
+      "auto_download_allowed": "after-check",
+      "download_method": "Roboflow API (API key)",
+      "format": "Object detection",
+      "images_count": null,
+      "characters_count": null,
+      "labels": "Белгісіз",
+      "transliteration": false,
+      "license": "MIT",
+      "license_verified": "Roboflow беті",
+      "scientific_reliability": "Белгісіз: сипаттама жоқ; қай руна жүйесі екені анық емес (герман руналары болуы мүмкін)",
+      "notes": "Қолмен ашып қарамай қолданбау.",
+      "verified_on": "2026-11-06"
+    }
+  ],
+  "orkhon_charset": {
+    "source_id": "ot_unicode_chart",
+    "count": 73,
+    "characters": [
+      {
+        "codepoint": "U+10C00",
+        "char": "𐰀",
+        "unicode_name": "OLD TURKIC LETTER ORKHON A",
+        "variant": "orkhon",
+        "letter_name": "A"
+      },
+      {
+        "codepoint": "U+10C01",
+        "char": "𐰁",
+        "unicode_name": "OLD TURKIC LETTER YENISEI A",
+        "variant": "yenisei",
+        "letter_name": "A"
+      },
+      {
+        "codepoint": "U+10C02",
+        "char": "𐰂",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AE",
+        "variant": "yenisei",
+        "letter_name": "AE"
+      },
+      {
+        "codepoint": "U+10C03",
+        "char": "𐰃",
+        "unicode_name": "OLD TURKIC LETTER ORKHON I",
+        "variant": "orkhon",
+        "letter_name": "I"
+      },
+      {
+        "codepoint": "U+10C04",
+        "char": "𐰄",
+        "unicode_name": "OLD TURKIC LETTER YENISEI I",
+        "variant": "yenisei",
+        "letter_name": "I"
+      },
+      {
+        "codepoint": "U+10C05",
+        "char": "𐰅",
+        "unicode_name": "OLD TURKIC LETTER YENISEI E",
+        "variant": "yenisei",
+        "letter_name": "E"
+      },
+      {
+        "codepoint": "U+10C06",
+        "char": "𐰆",
+        "unicode_name": "OLD TURKIC LETTER ORKHON O",
+        "variant": "orkhon",
+        "letter_name": "O"
+      },
+      {
+        "codepoint": "U+10C07",
+        "char": "𐰇",
+        "unicode_name": "OLD TURKIC LETTER ORKHON OE",
+        "variant": "orkhon",
+        "letter_name": "OE"
+      },
+      {
+        "codepoint": "U+10C08",
+        "char": "𐰈",
+        "unicode_name": "OLD TURKIC LETTER YENISEI OE",
+        "variant": "yenisei",
+        "letter_name": "OE"
+      },
+      {
+        "codepoint": "U+10C09",
+        "char": "𐰉",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AB",
+        "variant": "orkhon",
+        "letter_name": "AB"
+      },
+      {
+        "codepoint": "U+10C0A",
+        "char": "𐰊",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AB",
+        "variant": "yenisei",
+        "letter_name": "AB"
+      },
+      {
+        "codepoint": "U+10C0B",
+        "char": "𐰋",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEB",
+        "variant": "orkhon",
+        "letter_name": "AEB"
+      },
+      {
+        "codepoint": "U+10C0C",
+        "char": "𐰌",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AEB",
+        "variant": "yenisei",
+        "letter_name": "AEB"
+      },
+      {
+        "codepoint": "U+10C0D",
+        "char": "𐰍",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AG",
+        "variant": "orkhon",
+        "letter_name": "AG"
+      },
+      {
+        "codepoint": "U+10C0E",
+        "char": "𐰎",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AG",
+        "variant": "yenisei",
+        "letter_name": "AG"
+      },
+      {
+        "codepoint": "U+10C0F",
+        "char": "𐰏",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEG",
+        "variant": "orkhon",
+        "letter_name": "AEG"
+      },
+      {
+        "codepoint": "U+10C10",
+        "char": "𐰐",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AEG",
+        "variant": "yenisei",
+        "letter_name": "AEG"
+      },
+      {
+        "codepoint": "U+10C11",
+        "char": "𐰑",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AD",
+        "variant": "orkhon",
+        "letter_name": "AD"
+      },
+      {
+        "codepoint": "U+10C12",
+        "char": "𐰒",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AD",
+        "variant": "yenisei",
+        "letter_name": "AD"
+      },
+      {
+        "codepoint": "U+10C13",
+        "char": "𐰓",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AED",
+        "variant": "orkhon",
+        "letter_name": "AED"
+      },
+      {
+        "codepoint": "U+10C14",
+        "char": "𐰔",
+        "unicode_name": "OLD TURKIC LETTER ORKHON EZ",
+        "variant": "orkhon",
+        "letter_name": "EZ"
+      },
+      {
+        "codepoint": "U+10C15",
+        "char": "𐰕",
+        "unicode_name": "OLD TURKIC LETTER YENISEI EZ",
+        "variant": "yenisei",
+        "letter_name": "EZ"
+      },
+      {
+        "codepoint": "U+10C16",
+        "char": "𐰖",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AY",
+        "variant": "orkhon",
+        "letter_name": "AY"
+      },
+      {
+        "codepoint": "U+10C17",
+        "char": "𐰗",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AY",
+        "variant": "yenisei",
+        "letter_name": "AY"
+      },
+      {
+        "codepoint": "U+10C18",
+        "char": "𐰘",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEY",
+        "variant": "orkhon",
+        "letter_name": "AEY"
+      },
+      {
+        "codepoint": "U+10C19",
+        "char": "𐰙",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AEY",
+        "variant": "yenisei",
+        "letter_name": "AEY"
+      },
+      {
+        "codepoint": "U+10C1A",
+        "char": "𐰚",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEK",
+        "variant": "orkhon",
+        "letter_name": "AEK"
+      },
+      {
+        "codepoint": "U+10C1B",
+        "char": "𐰛",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AEK",
+        "variant": "yenisei",
+        "letter_name": "AEK"
+      },
+      {
+        "codepoint": "U+10C1C",
+        "char": "𐰜",
+        "unicode_name": "OLD TURKIC LETTER ORKHON OEK",
+        "variant": "orkhon",
+        "letter_name": "OEK"
+      },
+      {
+        "codepoint": "U+10C1D",
+        "char": "𐰝",
+        "unicode_name": "OLD TURKIC LETTER YENISEI OEK",
+        "variant": "yenisei",
+        "letter_name": "OEK"
+      },
+      {
+        "codepoint": "U+10C1E",
+        "char": "𐰞",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AL",
+        "variant": "orkhon",
+        "letter_name": "AL"
+      },
+      {
+        "codepoint": "U+10C1F",
+        "char": "𐰟",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AL",
+        "variant": "yenisei",
+        "letter_name": "AL"
+      },
+      {
+        "codepoint": "U+10C20",
+        "char": "𐰠",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEL",
+        "variant": "orkhon",
+        "letter_name": "AEL"
+      },
+      {
+        "codepoint": "U+10C21",
+        "char": "𐰡",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ELT",
+        "variant": "orkhon",
+        "letter_name": "ELT"
+      },
+      {
+        "codepoint": "U+10C22",
+        "char": "𐰢",
+        "unicode_name": "OLD TURKIC LETTER ORKHON EM",
+        "variant": "orkhon",
+        "letter_name": "EM"
+      },
+      {
+        "codepoint": "U+10C23",
+        "char": "𐰣",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AN",
+        "variant": "orkhon",
+        "letter_name": "AN"
+      },
+      {
+        "codepoint": "U+10C24",
+        "char": "𐰤",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AEN",
+        "variant": "orkhon",
+        "letter_name": "AEN"
+      },
+      {
+        "codepoint": "U+10C25",
+        "char": "𐰥",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AEN",
+        "variant": "yenisei",
+        "letter_name": "AEN"
+      },
+      {
+        "codepoint": "U+10C26",
+        "char": "𐰦",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ENT",
+        "variant": "orkhon",
+        "letter_name": "ENT"
+      },
+      {
+        "codepoint": "U+10C27",
+        "char": "𐰧",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ENT",
+        "variant": "yenisei",
+        "letter_name": "ENT"
+      },
+      {
+        "codepoint": "U+10C28",
+        "char": "𐰨",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ENC",
+        "variant": "orkhon",
+        "letter_name": "ENC"
+      },
+      {
+        "codepoint": "U+10C29",
+        "char": "𐰩",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ENC",
+        "variant": "yenisei",
+        "letter_name": "ENC"
+      },
+      {
+        "codepoint": "U+10C2A",
+        "char": "𐰪",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ENY",
+        "variant": "orkhon",
+        "letter_name": "ENY"
+      },
+      {
+        "codepoint": "U+10C2B",
+        "char": "𐰫",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ENY",
+        "variant": "yenisei",
+        "letter_name": "ENY"
+      },
+      {
+        "codepoint": "U+10C2C",
+        "char": "𐰬",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ANG",
+        "variant": "yenisei",
+        "letter_name": "ANG"
+      },
+      {
+        "codepoint": "U+10C2D",
+        "char": "𐰭",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ENG",
+        "variant": "orkhon",
+        "letter_name": "ENG"
+      },
+      {
+        "codepoint": "U+10C2E",
+        "char": "𐰮",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AENG",
+        "variant": "yenisei",
+        "letter_name": "AENG"
+      },
+      {
+        "codepoint": "U+10C2F",
+        "char": "𐰯",
+        "unicode_name": "OLD TURKIC LETTER ORKHON EP",
+        "variant": "orkhon",
+        "letter_name": "EP"
+      },
+      {
+        "codepoint": "U+10C30",
+        "char": "𐰰",
+        "unicode_name": "OLD TURKIC LETTER ORKHON OP",
+        "variant": "orkhon",
+        "letter_name": "OP"
+      },
+      {
+        "codepoint": "U+10C31",
+        "char": "𐰱",
+        "unicode_name": "OLD TURKIC LETTER ORKHON IC",
+        "variant": "orkhon",
+        "letter_name": "IC"
+      },
+      {
+        "codepoint": "U+10C32",
+        "char": "𐰲",
+        "unicode_name": "OLD TURKIC LETTER ORKHON EC",
+        "variant": "orkhon",
+        "letter_name": "EC"
+      },
+      {
+        "codepoint": "U+10C33",
+        "char": "𐰳",
+        "unicode_name": "OLD TURKIC LETTER YENISEI EC",
+        "variant": "yenisei",
+        "letter_name": "EC"
+      },
+      {
+        "codepoint": "U+10C34",
+        "char": "𐰴",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AQ",
+        "variant": "orkhon",
+        "letter_name": "AQ"
+      },
+      {
+        "codepoint": "U+10C35",
+        "char": "𐰵",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AQ",
+        "variant": "yenisei",
+        "letter_name": "AQ"
+      },
+      {
+        "codepoint": "U+10C36",
+        "char": "𐰶",
+        "unicode_name": "OLD TURKIC LETTER ORKHON IQ",
+        "variant": "orkhon",
+        "letter_name": "IQ"
+      },
+      {
+        "codepoint": "U+10C37",
+        "char": "𐰷",
+        "unicode_name": "OLD TURKIC LETTER YENISEI IQ",
+        "variant": "yenisei",
+        "letter_name": "IQ"
+      },
+      {
+        "codepoint": "U+10C38",
+        "char": "𐰸",
+        "unicode_name": "OLD TURKIC LETTER ORKHON OQ",
+        "variant": "orkhon",
+        "letter_name": "OQ"
+      },
+      {
+        "codepoint": "U+10C39",
+        "char": "𐰹",
+        "unicode_name": "OLD TURKIC LETTER YENISEI OQ",
+        "variant": "yenisei",
+        "letter_name": "OQ"
+      },
+      {
+        "codepoint": "U+10C3A",
+        "char": "𐰺",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AR",
+        "variant": "orkhon",
+        "letter_name": "AR"
+      },
+      {
+        "codepoint": "U+10C3B",
+        "char": "𐰻",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AR",
+        "variant": "yenisei",
+        "letter_name": "AR"
+      },
+      {
+        "codepoint": "U+10C3C",
+        "char": "𐰼",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AER",
+        "variant": "orkhon",
+        "letter_name": "AER"
+      },
+      {
+        "codepoint": "U+10C3D",
+        "char": "𐰽",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AS",
+        "variant": "orkhon",
+        "letter_name": "AS"
+      },
+      {
+        "codepoint": "U+10C3E",
+        "char": "𐰾",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AES",
+        "variant": "orkhon",
+        "letter_name": "AES"
+      },
+      {
+        "codepoint": "U+10C3F",
+        "char": "𐰿",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ASH",
+        "variant": "orkhon",
+        "letter_name": "ASH"
+      },
+      {
+        "codepoint": "U+10C40",
+        "char": "𐱀",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ASH",
+        "variant": "yenisei",
+        "letter_name": "ASH"
+      },
+      {
+        "codepoint": "U+10C41",
+        "char": "𐱁",
+        "unicode_name": "OLD TURKIC LETTER ORKHON ESH",
+        "variant": "orkhon",
+        "letter_name": "ESH"
+      },
+      {
+        "codepoint": "U+10C42",
+        "char": "𐱂",
+        "unicode_name": "OLD TURKIC LETTER YENISEI ESH",
+        "variant": "yenisei",
+        "letter_name": "ESH"
+      },
+      {
+        "codepoint": "U+10C43",
+        "char": "𐱃",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AT",
+        "variant": "orkhon",
+        "letter_name": "AT"
+      },
+      {
+        "codepoint": "U+10C44",
+        "char": "𐱄",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AT",
+        "variant": "yenisei",
+        "letter_name": "AT"
+      },
+      {
+        "codepoint": "U+10C45",
+        "char": "𐱅",
+        "unicode_name": "OLD TURKIC LETTER ORKHON AET",
+        "variant": "orkhon",
+        "letter_name": "AET"
+      },
+      {
+        "codepoint": "U+10C46",
+        "char": "𐱆",
+        "unicode_name": "OLD TURKIC LETTER YENISEI AET",
+        "variant": "yenisei",
+        "letter_name": "AET"
+      },
+      {
+        "codepoint": "U+10C47",
+        "char": "𐱇",
+        "unicode_name": "OLD TURKIC LETTER ORKHON OT",
+        "variant": "orkhon",
+        "letter_name": "OT"
+      },
+      {
+        "codepoint": "U+10C48",
+        "char": "𐱈",
+        "unicode_name": "OLD TURKIC LETTER ORKHON BASH",
+        "variant": "orkhon",
+        "letter_name": "BASH"
+      }
+    ]
+  }
+}

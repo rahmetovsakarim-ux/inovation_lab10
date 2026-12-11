@@ -1,0 +1,18 @@
+venv/
+__pycache__/
+*.pyc
+.env
+kaggle.json
+# Үлкен деректер GitHub-қа жүктелмейді
+backend/datasets/handwriting/**/images/
+backend/datasets/orkhon/synthetic/**
+backend/datasets/orkhon/raw/**
+!backend/datasets/**/.gitkeep
+backend/trained_models/*
+!backend/trained_models/.gitkeep
+backend/datasets/handwriting/raw_kaggle/
+backend/datasets/handwriting/synthetic_kk/
+backend/datasets/handwriting/fonts_candidates/*.ttf
+backend/datasets/orkhon/synthetic/
+node_modules/
+frontend/dist/

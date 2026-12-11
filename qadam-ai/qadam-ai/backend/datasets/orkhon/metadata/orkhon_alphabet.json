@@ -1,0 +1,302 @@
+{
+  "source": "Unicode 5.2+ Old Turkic block U+10C00–U+10C4F (https://www.unicode.org/charts/PDF/U10C00.pdf)",
+  "license": "Unicode License v3",
+  "translit_note": "Орхон таңбалары: Unicode Old Turkic блогындағы (U+10C00–U+10C48) 42 «ORKHON» таңбасы.\n\nТранслитерация Unicode таңба атауларынан түркологиялық белгілеуге келтірілген\n(¹ — жуан/артқы қатар дауыстылармен, ² — жіңішке/алдыңғы қатар дауыстылармен).\nБұл — анықтамалық кесте; ғылыми басылымдармен (Thomsen 1896, Tekin 1968, TurkicNLP) салыстырып тексеру ұсынылады.",
+  "direction": "right-to-left",
+  "letters": [
+    {
+      "id": "ORKHON_A",
+      "char": "𐰀",
+      "codepoint": "U+10C00",
+      "unicode_name": "OLD TURKIC LETTER ORKHON A",
+      "translit": "a/ä"
+    },
+    {
+      "id": "ORKHON_I",
+      "char": "𐰃",
+      "codepoint": "U+10C03",
+      "unicode_name": "OLD TURKIC LETTER ORKHON I",
+      "translit": "ı/i"
+    },
+    {
+      "id": "ORKHON_O",
+      "char": "𐰆",
+      "codepoint": "U+10C06",
+      "unicode_name": "OLD TURKIC LETTER ORKHON O",
+      "translit": "o/u"
+    },
+    {
+      "id": "ORKHON_OE",
+      "char": "𐰇",
+      "codepoint": "U+10C07",
+      "unicode_name": "OLD TURKIC LETTER ORKHON OE",
+      "translit": "ö/ü"
+    },
+    {
+      "id": "ORKHON_AB",
+      "char": "𐰉",
+      "codepoint": "U+10C09",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AB",
+      "translit": "b¹"
+    },
+    {
+      "id": "ORKHON_AEB",
+      "char": "𐰋",
+      "codepoint": "U+10C0B",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEB",
+      "translit": "b²"
+    },
+    {
+      "id": "ORKHON_AG",
+      "char": "𐰍",
+      "codepoint": "U+10C0D",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AG",
+      "translit": "g¹"
+    },
+    {
+      "id": "ORKHON_AEG",
+      "char": "𐰏",
+      "codepoint": "U+10C0F",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEG",
+      "translit": "g²"
+    },
+    {
+      "id": "ORKHON_AD",
+      "char": "𐰑",
+      "codepoint": "U+10C11",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AD",
+      "translit": "d¹"
+    },
+    {
+      "id": "ORKHON_AED",
+      "char": "𐰓",
+      "codepoint": "U+10C13",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AED",
+      "translit": "d²"
+    },
+    {
+      "id": "ORKHON_EZ",
+      "char": "𐰔",
+      "codepoint": "U+10C14",
+      "unicode_name": "OLD TURKIC LETTER ORKHON EZ",
+      "translit": "z"
+    },
+    {
+      "id": "ORKHON_AY",
+      "char": "𐰖",
+      "codepoint": "U+10C16",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AY",
+      "translit": "y¹"
+    },
+    {
+      "id": "ORKHON_AEY",
+      "char": "𐰘",
+      "codepoint": "U+10C18",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEY",
+      "translit": "y²"
+    },
+    {
+      "id": "ORKHON_AEK",
+      "char": "𐰚",
+      "codepoint": "U+10C1A",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEK",
+      "translit": "k²"
+    },
+    {
+      "id": "ORKHON_OEK",
+      "char": "𐰜",
+      "codepoint": "U+10C1C",
+      "unicode_name": "OLD TURKIC LETTER ORKHON OEK",
+      "translit": "ök/ük"
+    },
+    {
+      "id": "ORKHON_AL",
+      "char": "𐰞",
+      "codepoint": "U+10C1E",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AL",
+      "translit": "l¹"
+    },
+    {
+      "id": "ORKHON_AEL",
+      "char": "𐰠",
+      "codepoint": "U+10C20",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEL",
+      "translit": "l²"
+    },
+    {
+      "id": "ORKHON_ELT",
+      "char": "𐰡",
+      "codepoint": "U+10C21",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ELT",
+      "translit": "lt"
+    },
+    {
+      "id": "ORKHON_EM",
+      "char": "𐰢",
+      "codepoint": "U+10C22",
+      "unicode_name": "OLD TURKIC LETTER ORKHON EM",
+      "translit": "m"
+    },
+    {
+      "id": "ORKHON_AN",
+      "char": "𐰣",
+      "codepoint": "U+10C23",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AN",
+      "translit": "n¹"
+    },
+    {
+      "id": "ORKHON_AEN",
+      "char": "𐰤",
+      "codepoint": "U+10C24",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AEN",
+      "translit": "n²"
+    },
+    {
+      "id": "ORKHON_ENT",
+      "char": "𐰦",
+      "codepoint": "U+10C26",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ENT",
+      "translit": "nt"
+    },
+    {
+      "id": "ORKHON_ENC",
+      "char": "𐰨",
+      "codepoint": "U+10C28",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ENC",
+      "translit": "nč"
+    },
+    {
+      "id": "ORKHON_ENY",
+      "char": "𐰪",
+      "codepoint": "U+10C2A",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ENY",
+      "translit": "ny"
+    },
+    {
+      "id": "ORKHON_ENG",
+      "char": "𐰭",
+      "codepoint": "U+10C2D",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ENG",
+      "translit": "ŋ"
+    },
+    {
+      "id": "ORKHON_EP",
+      "char": "𐰯",
+      "codepoint": "U+10C2F",
+      "unicode_name": "OLD TURKIC LETTER ORKHON EP",
+      "translit": "p"
+    },
+    {
+      "id": "ORKHON_OP",
+      "char": "𐰰",
+      "codepoint": "U+10C30",
+      "unicode_name": "OLD TURKIC LETTER ORKHON OP",
+      "translit": "op/up"
+    },
+    {
+      "id": "ORKHON_IC",
+      "char": "𐰱",
+      "codepoint": "U+10C31",
+      "unicode_name": "OLD TURKIC LETTER ORKHON IC",
+      "translit": "ič/ıč"
+    },
+    {
+      "id": "ORKHON_EC",
+      "char": "𐰲",
+      "codepoint": "U+10C32",
+      "unicode_name": "OLD TURKIC LETTER ORKHON EC",
+      "translit": "č"
+    },
+    {
+      "id": "ORKHON_AQ",
+      "char": "𐰴",
+      "codepoint": "U+10C34",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AQ",
+      "translit": "q"
+    },
+    {
+      "id": "ORKHON_IQ",
+      "char": "𐰶",
+      "codepoint": "U+10C36",
+      "unicode_name": "OLD TURKIC LETTER ORKHON IQ",
+      "translit": "ıq/qı"
+    },
+    {
+      "id": "ORKHON_OQ",
+      "char": "𐰸",
+      "codepoint": "U+10C38",
+      "unicode_name": "OLD TURKIC LETTER ORKHON OQ",
+      "translit": "oq/uq"
+    },
+    {
+      "id": "ORKHON_AR",
+      "char": "𐰺",
+      "codepoint": "U+10C3A",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AR",
+      "translit": "r¹"
+    },
+    {
+      "id": "ORKHON_AER",
+      "char": "𐰼",
+      "codepoint": "U+10C3C",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AER",
+      "translit": "r²"
+    },
+    {
+      "id": "ORKHON_AS",
+      "char": "𐰽",
+      "codepoint": "U+10C3D",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AS",
+      "translit": "s¹"
+    },
+    {
+      "id": "ORKHON_AES",
+      "char": "𐰾",
+      "codepoint": "U+10C3E",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AES",
+      "translit": "s²"
+    },
+    {
+      "id": "ORKHON_ASH",
+      "char": "𐰿",
+      "codepoint": "U+10C3F",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ASH",
+      "translit": "š"
+    },
+    {
+      "id": "ORKHON_ESH",
+      "char": "𐱁",
+      "codepoint": "U+10C41",
+      "unicode_name": "OLD TURKIC LETTER ORKHON ESH",
+      "translit": "š²"
+    },
+    {
+      "id": "ORKHON_AT",
+      "char": "𐱃",
+      "codepoint": "U+10C43",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AT",
+      "translit": "t¹"
+    },
+    {
+      "id": "ORKHON_AET",
+      "char": "𐱅",
+      "codepoint": "U+10C45",
+      "unicode_name": "OLD TURKIC LETTER ORKHON AET",
+      "translit": "t²"
+    },
+    {
+      "id": "ORKHON_OT",
+      "char": "𐱇",
+      "codepoint": "U+10C47",
+      "unicode_name": "OLD TURKIC LETTER ORKHON OT",
+      "translit": "ot/ut"
+    },
+    {
+      "id": "ORKHON_BASH",
+      "char": "𐱈",
+      "codepoint": "U+10C48",
+      "unicode_name": "OLD TURKIC LETTER ORKHON BASH",
+      "translit": "baš"
+    }
+  ]
+}
